@@ -792,6 +792,9 @@
     <Entry key="SystemControl_KeyboardLayoutTooltip">
         Tata letak keyboard saat ini adalah "%%LAYOUT%%"
     </Entry>
+    <Entry key="SystemControl_NetworkAirplaneMode">
+        Mode pesawat
+    </Entry>
     <Entry key="SystemControl_NetworkDisconnected">
         Terputus
     </Entry>

@@ -792,6 +792,9 @@
     <Entry key="SystemControl_KeyboardLayoutTooltip">
         Den aktuella tangentbordslayouten är "%%LAYOUT%%"
     </Entry>
+    <Entry key="SystemControl_NetworkAirplaneMode">
+        Flygplansläge
+    </Entry>
     <Entry key="SystemControl_NetworkDisconnected">
         Frånkopplad
     </Entry>

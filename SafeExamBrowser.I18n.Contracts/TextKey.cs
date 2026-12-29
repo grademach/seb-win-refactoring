@@ -293,6 +293,7 @@ namespace SafeExamBrowser.I18n.Contracts
 		SystemControl_BatteryChargeLowInfo,
 		SystemControl_BatteryRemainingCharge,
 		SystemControl_KeyboardLayoutTooltip,
+		SystemControl_NetworkAirplaneMode,
 		SystemControl_NetworkDisconnected,
 		SystemControl_NetworkNotAvailable,
 		SystemControl_NetworkWiredConnected,

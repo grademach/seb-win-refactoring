@@ -792,6 +792,9 @@
     <Entry key="SystemControl_KeyboardLayoutTooltip">
         Layout-ul curent este „%%LAYOUT%%”
     </Entry>
+    <Entry key="SystemControl_NetworkAirplaneMode">
+        Mod avion
+    </Entry>
     <Entry key="SystemControl_NetworkDisconnected">
         Conexiune întreruptă
     </Entry>

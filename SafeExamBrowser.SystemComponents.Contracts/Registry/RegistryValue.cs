@@ -19,6 +19,8 @@ namespace SafeExamBrowser.SystemComponents.Contracts.Registry
 		/// </summary>
 		public static class MachineHive
 		{
+			public const string AirplaneMode_Key = @"HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\RadioManagement\SystemRadioState";
+			public const string AirplaneMode_Name = "";
 			public const string AppPaths_Key = @"HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths";
 			public const string Devices_Key = @"HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Enum";
 			public const string Devices_UpperFilters_Name = "UpperFilters";

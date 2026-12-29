@@ -822,6 +822,9 @@
     <Entry key="SystemControl_KeyboardLayoutTooltip">
         De huidige indeling van het toetsenbord is "%%LAYOUT%%"
     </Entry>
+    <Entry key="SystemControl_NetworkAirplaneMode">
+        Vliegtuigmodus
+    </Entry>
     <Entry key="SystemControl_NetworkDisconnected">
         Verbinding verbroken
     </Entry>

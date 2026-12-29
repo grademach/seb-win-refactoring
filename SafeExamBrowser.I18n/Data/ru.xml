@@ -793,6 +793,9 @@
     <Entry key="SystemControl_KeyboardLayoutTooltip">
         Текущая раскладка клавиатуры - "%%LAYOUT%%"
     </Entry>
+    <Entry key="SystemControl_NetworkAirplaneMode">
+        Режим «В самолете»
+    </Entry>
     <Entry key="SystemControl_NetworkDisconnected">
         Подключение разорвано
     </Entry>

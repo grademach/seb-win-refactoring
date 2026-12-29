@@ -792,6 +792,9 @@
     <Entry key="SystemControl_KeyboardLayoutTooltip">
         La distribución actual del teclado es "%%LAYOUT%%".
     </Entry>
+    <Entry key="SystemControl_NetworkAirplaneMode">
+        Modo avión
+    </Entry>
     <Entry key="SystemControl_NetworkDisconnected">
         Desconectado
     </Entry>

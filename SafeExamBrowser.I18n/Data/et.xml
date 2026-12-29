@@ -792,6 +792,9 @@
     <Entry key="SystemControl_KeyboardLayoutTooltip">
         Praegune klaviatuuri paigutus on "%%LAYOUT%%"
     </Entry>
+    <Entry key="SystemControl_NetworkAirplaneMode">
+        Lennukirežiim
+    </Entry>
     <Entry key="SystemControl_NetworkDisconnected">
         Ühendus katkestatud
     </Entry>

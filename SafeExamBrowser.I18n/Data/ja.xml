@@ -792,6 +792,9 @@
     <Entry key="SystemControl_KeyboardLayoutTooltip">
         現在のキーボードレイアウトは [%%LAYOUT%%] です
     </Entry>
+    <Entry key="SystemControl_NetworkAirplaneMode">
+        機内モード
+    </Entry>
     <Entry key="SystemControl_NetworkDisconnected">
         切断されました
     </Entry>

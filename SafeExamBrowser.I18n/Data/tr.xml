@@ -792,6 +792,9 @@
     <Entry key="SystemControl_KeyboardLayoutTooltip">
         Mevcut klavye düzeni "%%LAYOUT%%"
     </Entry>
+    <Entry key="SystemControl_NetworkAirplaneMode">
+        Uçak modu
+    </Entry>
     <Entry key="SystemControl_NetworkDisconnected">
         Bağlantı kesildi
     </Entry>

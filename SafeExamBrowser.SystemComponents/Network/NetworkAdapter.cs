@@ -15,6 +15,7 @@ using System.Threading.Tasks;
 using SafeExamBrowser.Logging.Contracts;
 using SafeExamBrowser.SystemComponents.Contracts.Network;
 using SafeExamBrowser.SystemComponents.Contracts.Network.Events;
+using SafeExamBrowser.SystemComponents.Contracts.Registry;
 using Windows.Devices.Enumeration;
 using Windows.Devices.WiFi;
 using Windows.Foundation;
@@ -30,23 +31,27 @@ namespace SafeExamBrowser.SystemComponents.Network
 
 		private readonly ConcurrentDictionary<string, object> attempts;
 		private readonly ILogger logger;
+		private readonly IRegistry registry;
 		private readonly List<WirelessNetwork> wirelessNetworks;
 
 		private WiFiAdapter adapter;
+		private Timer airplaneModeTimer;
 		private Timer timer;
 
 		private bool HasWirelessAdapter => adapter != default;
 
+		public bool IsAirplaneModeActive { get; private set; }
 		public ConnectionStatus Status { get; private set; }
 		public ConnectionType Type { get; private set; }
 
 		public event ChangedEventHandler Changed;
 		public event CredentialsRequiredEventHandler CredentialsRequired;
 
-		public NetworkAdapter(ILogger logger)
+		public NetworkAdapter(ILogger logger, IRegistry registry)
 		{
 			this.attempts = new ConcurrentDictionary<string, object>();
 			this.logger = logger;
+			this.registry = registry;
 			this.wirelessNetworks = new List<WirelessNetwork>();
 		}
 
@@ -89,11 +94,16 @@ namespace SafeExamBrowser.SystemComponents.Network
 
 		public void Initialize()
 		{
+			const int TWO_SECONDS = 2000;
 			const int FIVE_SECONDS = 5000;
 
 			timer = new Timer(FIVE_SECONDS);
 			timer.Elapsed += (o, args) => Update();
 			timer.AutoReset = true;
+
+			airplaneModeTimer = new Timer(TWO_SECONDS);
+			airplaneModeTimer.Elapsed += AirplaneModeTimer_Elapsed;
+			airplaneModeTimer.AutoReset = true;
 
 			InitializeAdapter();
 
@@ -102,6 +112,7 @@ namespace SafeExamBrowser.SystemComponents.Network
 			NetworkInformation.NetworkStatusChanged += NetworkInformation_NetworkStatusChanged;
 
 			Update();
+			airplaneModeTimer.Start();
 
 			logger.Info("Started monitoring the network adapter.");
 		}
@@ -161,6 +172,11 @@ namespace SafeExamBrowser.SystemComponents.Network
 				timer.Stop();
 			}
 
+			if (airplaneModeTimer != default)
+			{
+				airplaneModeTimer.Stop();
+			}
+
 			logger.Info("Stopped monitoring the network adapter.");
 		}
 
@@ -200,6 +216,17 @@ namespace SafeExamBrowser.SystemComponents.Network
 			}
 
 			Update();
+		}
+
+		/// <remarks>
+		/// Toggling airplane mode does not raise a network event if there is no connection, thus the state needs to be polled.
+		/// </remarks>
+		private void AirplaneModeTimer_Elapsed(object sender, System.Timers.ElapsedEventArgs e)
+		{
+			if (TryUpdateAirplaneMode())
+			{
+				Changed?.Invoke();
+			}
 		}
 
 		private void ConnectAutomatically(WiFiAvailableNetwork network)
@@ -332,8 +359,30 @@ namespace SafeExamBrowser.SystemComponents.Network
 			return name != default;
 		}
 
+		/// <remarks>
+		/// The registry value is not officially documented. If it is missing or invalid, airplane mode is considered to be inactive.
+		/// </remarks>
+		private bool TryUpdateAirplaneMode()
+		{
+			const int ACTIVE = 1;
+
+			var hasValue = registry.TryRead(RegistryValue.MachineHive.AirplaneMode_Key, RegistryValue.MachineHive.AirplaneMode_Name, out var value);
+			var isActive = hasValue && value is int state && state == ACTIVE;
+			var hasChanged = IsAirplaneModeActive != isActive;
+
+			if (hasChanged)
+			{
+				IsAirplaneModeActive = isActive;
+				logger.Info($"Airplane mode has been {(isActive ? "activated" : "deactivated")}.");
+			}
+
+			return hasChanged;
+		}
+
 		private void Update(bool rescan = true)
 		{
+			TryUpdateAirplaneMode();
+
 			try
 			{
 				var currentNetwork = default(WirelessNetwork);

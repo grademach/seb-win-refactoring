@@ -116,7 +116,7 @@ namespace SafeExamBrowser.Client
 			messageBox = BuildMessageBox();
 			nativeMethods = new NativeMethods();
 			applicationMonitor = new ApplicationMonitor(TWO_SECONDS, ModuleLogger(nameof(ApplicationMonitor)), nativeMethods, processFactory);
-			networkAdapter = new NetworkAdapter(ModuleLogger(nameof(NetworkAdapter)));
+			networkAdapter = new NetworkAdapter(ModuleLogger(nameof(NetworkAdapter)), new Registry(ModuleLogger(nameof(Registry))));
 			splashScreen = uiFactory.CreateSplashScreen();
 			systemInfo = new SystemInfo(new Registry(ModuleLogger(nameof(Registry))));
 			taskbar = uiFactory.CreateTaskbar(ModuleLogger("Taskbar"));

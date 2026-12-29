@@ -152,6 +152,8 @@ namespace SafeExamBrowser.UserInterface.Desktop.Controls.Taskbar
 					break;
 			}
 
+			UpdateAirplaneMode();
+
 			WirelessNetworksStackPanel.Children.Clear();
 
 			foreach (var network in adapter.GetWirelessNetworks())
@@ -167,6 +169,21 @@ namespace SafeExamBrowser.UserInterface.Desktop.Controls.Taskbar
 				}
 
 				WirelessNetworksStackPanel.Children.Add(button);
+			}
+		}
+
+		private void UpdateAirplaneMode()
+		{
+			var showAirplaneMode = adapter.IsAirplaneModeActive && adapter.Status == ConnectionStatus.Disconnected;
+
+			AirplaneModeIcon.Visibility = showAirplaneMode ? Visibility.Visible : Visibility.Collapsed;
+			NetworkStatus.Visibility = showAirplaneMode ? Visibility.Collapsed : Visibility.Visible;
+
+			if (showAirplaneMode)
+			{
+				UpdateText(text.Get(TextKey.SystemControl_NetworkAirplaneMode));
+				WiredIcon.Visibility = Visibility.Collapsed;
+				WirelessIcon.Visibility = Visibility.Collapsed;
 			}
 		}
 

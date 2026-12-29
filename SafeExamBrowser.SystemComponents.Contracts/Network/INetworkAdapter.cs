@@ -17,6 +17,12 @@ namespace SafeExamBrowser.SystemComponents.Contracts.Network
 	public interface INetworkAdapter : ISystemComponent
 	{
 		/// <summary>
+		/// Indicates whether airplane mode is active. Note that a connection may still be possible, as the system allows to turn on wireless
+		/// networking while airplane mode is active.
+		/// </summary>
+		bool IsAirplaneModeActive { get; }
+
+		/// <summary>
 		/// The connection status of the network adapter.
 		/// </summary>
 		ConnectionStatus Status { get; }

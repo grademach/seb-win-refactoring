@@ -822,6 +822,9 @@
     <Entry key="SystemControl_KeyboardLayoutTooltip">
         The current keyboard layout is "%%LAYOUT%%"
     </Entry>
+    <Entry key="SystemControl_NetworkAirplaneMode">
+        Airplane mode
+    </Entry>
     <Entry key="SystemControl_NetworkDisconnected">
         Disconnected
     </Entry>

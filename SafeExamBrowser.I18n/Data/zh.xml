@@ -792,6 +792,9 @@
     <Entry key="SystemControl_KeyboardLayoutTooltip">
         当前键盘布局是 "%%LAYOUT%%"
     </Entry>
+    <Entry key="SystemControl_NetworkAirplaneMode">
+        飞行模式
+    </Entry>
     <Entry key="SystemControl_NetworkDisconnected">
         连接已断开
     </Entry>

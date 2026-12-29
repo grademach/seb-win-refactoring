@@ -792,6 +792,9 @@
     <Entry key="SystemControl_KeyboardLayoutTooltip">
         L'attuale layout della tastiera è "%%LAYOUT%%"
     </Entry>
+    <Entry key="SystemControl_NetworkAirplaneMode">
+        Modalità aereo
+    </Entry>
     <Entry key="SystemControl_NetworkDisconnected">
         Disconnesso
     </Entry>

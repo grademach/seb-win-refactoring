@@ -792,6 +792,9 @@
     <Entry key="SystemControl_KeyboardLayoutTooltip">
         La disposition actuelle du clavier est "%%LAYOUT%%"
     </Entry>
+    <Entry key="SystemControl_NetworkAirplaneMode">
+        Mode avion
+    </Entry>
     <Entry key="SystemControl_NetworkDisconnected">
         Déconnecté
     </Entry>
