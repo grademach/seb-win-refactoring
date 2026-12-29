@@ -32,7 +32,7 @@
                 <Grid Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Center">
                     <Viewbox x:Name="WirelessIcon" Stretch="Uniform" Width="Auto" Visibility="Collapsed" />
                     <fa:ImageAwesome x:Name="WiredIcon" Icon="Tv" Margin="0,2,4,4" Visibility="Collapsed" />
-                    <fa:ImageAwesome x:Name="AirplaneModeIcon" Foreground="White" Icon="Plane" Margin="2" Visibility="Collapsed" />
+                    <fa:ImageAwesome x:Name="AirplaneModeIcon" Foreground="White" Icon="Plane" Margin="3" Visibility="Collapsed" />
                     <Border x:Name="NetworkStatus" Background="White" CornerRadius="6" Height="12" HorizontalAlignment="Right" Margin="-3,0" Panel.ZIndex="10" VerticalAlignment="Bottom">
                         <fa:ImageAwesome x:Name="NetworkStatusIcon" />
                     </Border>
